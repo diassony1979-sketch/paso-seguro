@@ -1,0 +1,183 @@
+import { ControlLensInfo, SimulatorScenarioMeta } from "../types.ts";
+
+export const SIMULATOR_SCENARIOS: SimulatorScenarioMeta[] = [
+  {
+    id: "turno",
+    index: "01",
+    title: "Sacar un turno y revisar datos",
+    subtitle: "Distinguir campos obligatorios de opcionales y probar errores sin consecuencias.",
+    focusSkill: "Anticipar antes de confirmar",
+    simulatedUrl: "turnos.municipio-ejemplo.gob/salud",
+    recommendedActionSummary:
+      "Completá solo lo obligatorio, probá equivocarte a propósito para ver qué pasa y revisá el resumen antes de confirmar.",
+  },
+  {
+    id: "archivo",
+    index: "02",
+    title: "Subir un archivo y leer un error",
+    subtitle: "Interpretar mensajes técnicos confusos y comprobar que tus datos previos no se pierden.",
+    focusSkill: "Entender mensajes de error",
+    simulatedUrl: "portal.ciudadano-ejemplo.gob/documentacion",
+    recommendedActionSummary:
+      "Probá subir el archivo pesado para observar el error técnico sin miedo y luego corregilo con la versión liviana.",
+  },
+  {
+    id: "consentimiento",
+    index: "03",
+    title: "Casillas marcadas y envío final",
+    subtitle: "Detectar opciones comerciales pre-marcadas y diferenciar guardar borrador de envío definitivo.",
+    focusSkill: "Leer letra chica y reversibilidad",
+    simulatedUrl: "becas.educacion-ejemplo.gob/revision-final",
+    recommendedActionSummary:
+      "Revisá qué casillas vienen marcadas de fábrica y usá 'Guardar borrador' antes de un envío irreversible.",
+  },
+  {
+    id: "alerta",
+    index: "04",
+    title: "¿Sigo o freno? Detectar señales de riesgo",
+    subtitle: "Reconocer cuándo una pantalla pide datos indebidos y conviene frenar para pedir ayuda.",
+    focusSkill: "Saber cuándo frenar",
+    simulatedUrl: "verificacion-urgente-tramite.com.info/clave",
+    recommendedActionSummary:
+      "Inspeccioná la dirección web y los pedidos de clave bancaria con la Lupa antes de escribir nada.",
+  },
+];
+
+export const SCENARIO_LENS_DETAILS: Record<string, Record<string, ControlLensInfo>> = {
+  turno: {
+    dni: {
+      id: "dni",
+      label: "Campo Documento (DNI)",
+      whatItDoes: "Identifica a la persona que va a asistir al turno.",
+      reversibility: "seguro",
+      reversibilityText: "Podés borrar y corregir las veces que quieras antes de confirmar.",
+      tip: "Si ponés puntos o letras y el sistema se queja, es solo un formato técnico: probá escribir solo los números.",
+    },
+    telefono: {
+      id: "telefono",
+      label: "Teléfono de contacto (Opcional)",
+      whatItDoes: "Sirve para avisarte si cambia el horario. No bloquea el trámite si no lo completás.",
+      reversibility: "seguro",
+      reversibilityText: "Editable y no obligatorio.",
+      tip: "Fijate que no tiene asterisco (*). Muchos formularios te dejan seguir igual sin completar los opcionales.",
+    },
+    consultar: {
+      id: "consultar",
+      label: "Botón 'Consultar horarios'",
+      whatItDoes: "Solo te muestra días disponibles en pantalla. Todavía NO reserva nada.",
+      reversibility: "seguro",
+      reversibilityText: "100% reversible — solo consulta.",
+      tip: "Los botones que dicen 'Consultar', 'Buscar' o 'Siguiente paso' rara vez envían algo definitivo.",
+    },
+    confirmar: {
+      id: "confirmar",
+      label: "Botón 'Confirmar turno'",
+      whatItDoes: "Registra el turno con tu documento y emite un número de comprobante.",
+      reversibility: "revisar",
+      reversibilityText: "Genera un registro formal — revisá fecha y sede antes.",
+      tip: "Antes de tocar un botón llamado 'Confirmar', chequeá 3 cosas: tu número de documento, el día y el lugar.",
+    },
+  },
+  archivo: {
+    tipoDoc: {
+      id: "tipoDoc",
+      label: "Selector de documento a adjuntar",
+      whatItDoes: "Indica al sistema qué papel estás subiendo.",
+      reversibility: "seguro",
+      reversibilityText: "Podés cambiar la opción sin perder datos.",
+      tip: "Asegurate de que el archivo coincida con el título elegido para evitar demoras luego.",
+    },
+    archivoPesado: {
+      id: "archivoPesado",
+      label: "Simular foto pesada de celular (8,4 MB)",
+      whatItDoes: "Simula subir una foto directa de cámara que supera el límite de 2 MB del portal.",
+      reversibility: "seguro",
+      reversibilityText: "Si falla, el sistema solo rechaza el archivo: no te multa ni borra lo anterior.",
+      tip: "Probalo en este simulador para perder el miedo a ver un cartel rojo de error.",
+    },
+    archivoLiviano: {
+      id: "archivoLiviano",
+      label: "Simular foto liviana / PDF (1,1 MB)",
+      whatItDoes: "Simula un archivo dentro del tamaño admitido por la mayoría de los organismos.",
+      reversibility: "seguro",
+      reversibilityText: "Podés reemplazarlo antes de enviar.",
+      tip: "Un truco cotidiano si una foto pesa mucho es enviártela a vos mismo por WhatsApp o sacarle captura: eso la achica.",
+    },
+    subir: {
+      id: "subir",
+      label: "Botón 'Adjuntar y continuar'",
+      whatItDoes: "Verifica si el archivo cumple con peso y formato, y lo agrega a tu trámite.",
+      reversibility: "seguro",
+      reversibilityText: "Si da error, podés reintentar con otro archivo.",
+      tip: "Un error al subir archivo casi nunca es definitivo; el sistema simplemente espera otro archivo.",
+    },
+  },
+  consentimiento: {
+    obligatorio: {
+      id: "obligatorio",
+      label: "Casilla: Declaro que los datos son verdaderos (*)",
+      whatItDoes: "Es la confirmación legal necesaria para procesar la solicitud.",
+      reversibility: "revisar",
+      reversibilityText: "Requisito obligatorio para poder enviar.",
+      tip: "Leé de qué trata antes de marcarla. Si algún dato de tu resumen está mal, volvé un paso atrás primero.",
+    },
+    publicidad: {
+      id: "publicidad",
+      label: "Casilla pre-marcada: Compartir datos con empresas asociadas",
+      whatItDoes: "Autoriza comunicaciones comerciales o cesión de datos que NO son necesarias para tu trámite.",
+      reversibility: "seguro",
+      reversibilityText: "Opcional — podés desmarcarla sin que te rechacen el trámite.",
+      tip: "Prestá atención a las casillas que ya vienen tildadas solas. Desmarcarlas es un derecho tuyo.",
+    },
+    borrador: {
+      id: "borrador",
+      label: "Botón 'Guardar borrador'",
+      whatItDoes: "Guarda lo que cargaste para retomarlo más tarde o consultarlo con alguien.",
+      reversibility: "seguro",
+      reversibilityText: "Totalmente reversible — no envía el trámite.",
+      tip: "Cuando tengas dudas en el último paso, guardar borrador es la mejor forma de frenar sin perder el trabajo hecho.",
+    },
+    enviar: {
+      id: "enviar",
+      label: "Botón 'Enviar solicitud definitiva'",
+      whatItDoes: "Cierra la edición y envía tu trámite para evaluación.",
+      reversibility: "revisar",
+      reversibilityText: "Irreversible — después no podrás cambiar los datos cargados.",
+      tip: "Anotá o sacá captura del comprobante apenas aparezca en pantalla.",
+    },
+  },
+  alerta: {
+    url: {
+      id: "url",
+      label: "Barra de dirección web (URL)",
+      whatItDoes: "Muestra quién es realmente el dueño de la página en la que estás.",
+      reversibility: "frenar",
+      reversibilityText: "Señal crítica de alerta: no termina en .gob / dominio oficial.",
+      tip: "Antes de escribir cualquier clave o dato personal, mirá arriba: 'verificacion-urgente-tramite.com.info' NO es un organismo oficial.",
+    },
+    claveBancaria: {
+      id: "claveBancaria",
+      label: "Campo 'Clave bancaria y código Token'",
+      whatItDoes: "Pide credenciales privadas que dan acceso directo a tu dinero.",
+      reversibility: "frenar",
+      reversibilityText: "Peligro alto — ningún turno o trámite legítimo te pide clave bancaria ni Token.",
+      tip: "Si una página te pide esto, FRENÁ de inmediato, cerrá la pestaña y consultá con alguien de confianza.",
+    },
+    urgencia: {
+      id: "urgencia",
+      label: "Cartel 'Tenés 2 minutos o perdés el beneficio'",
+      whatItDoes: "Genera apuro artificial para que actúes sin pensar ni verificar.",
+      reversibility: "frenar",
+      reversibilityText: "Señal clásica de engaño digital.",
+      tip: "Cuando una pantalla te apura con amenazas de pérdida inmediata y te pide claves o transferencias, frenar es la decisión más inteligente.",
+    },
+    frenarBtn: {
+      id: "frenarBtn",
+      label: "Decisión: Frenar y pedir ayuda",
+      whatItDoes: "Detiene el proceso antes de exponer tus datos y te permite verificar por un canal oficial.",
+      reversibility: "seguro",
+      reversibilityText: "La mejor decisión protectora.",
+      tip: "Pedir ayuda cuando algo no cierra no es fracasar: es ejercer autonomía crítica.",
+    },
+  },
+};

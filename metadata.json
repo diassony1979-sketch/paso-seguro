@@ -1,0 +1,6 @@
+{
+  "name": "Paso Seguro",
+  "description": "Simulador interactivo sin riesgo y guía de lectura anticipatoria para navegar trámites digitales con autonomía crítica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
